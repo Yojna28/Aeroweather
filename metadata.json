@@ -1,0 +1,5 @@
+{
+  "name": "AeroWeather",
+  "description": "An interactive weather visualization platform with real-time maps, wind particles, and detailed forecasts, inspired by Windy.",
+  "requestFramePermissions": ["geolocation"]
+}
