@@ -46,6 +46,14 @@ const isValidCoords = (coords: any): coords is [number, number] => {
          Number.isFinite(coords[1]);
 };
 
+// Utility for weather icons
+const getWeatherIconUrl = (icon: string, size: '2x' | '4x' = '2x') => {
+  if (!icon) return '';
+  if (icon.startsWith('//')) return `https:${icon}`;
+  if (icon.startsWith('http')) return icon;
+  return `https://openweathermap.org/img/wn/${icon}@${size}.png`;
+};
+
 // Map controller to handle flyTo
 const MapController = ({ center }: { center: [number, number] }) => {
   const map = useMap();
@@ -134,7 +142,7 @@ export default function App() {
         weather: [{
           main: data.current.condition.text,
           description: data.current.condition.text,
-          icon: '01d'
+          icon: data.current.condition.icon
         }],
         wind: {
           speed: data.current.wind_kph / 3.6,
@@ -156,7 +164,7 @@ export default function App() {
             weather: [{ 
               main: h.condition.text,
               description: h.condition.text,
-              icon: h.condition.icon.split('/').pop().split('.')[0] 
+              icon: h.condition.icon
             }],
             wind: { 
               speed: h.wind_kph / 3.6,
@@ -432,7 +440,7 @@ export default function App() {
                     </div>
                   </div>
                   <img 
-                    src={`https://openweathermap.org/img/wn/${displayWeather.weather[0].icon}@4x.png`}
+                    src={getWeatherIconUrl(displayWeather.weather[0].icon, '4x')}
                     alt="weather"
                     className="w-24 h-24 -mr-4"
                   />
@@ -480,7 +488,7 @@ export default function App() {
                           {format(new Date(item.dt * 1000), 'EEE')}
                         </div>
                         <img 
-                          src={`https://openweathermap.org/img/wn/${item.weather[0].icon}.png`}
+                          src={getWeatherIconUrl(item.weather[0].icon)}
                           alt="icon"
                           className="w-8 h-8"
                         />
